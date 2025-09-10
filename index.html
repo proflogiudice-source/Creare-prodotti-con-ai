@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Accoglienza - Uscita Dragon Boat (Darsena, Milano)</title>
+  <style>
+    /* --- Palette vivace --- */
+    :root{
+      --bg:#FFF7F0;
+      --accent1:#FF6B6B; /* corallo */
+      --accent2:#FFD166; /* giallo */
+      --accent3:#4ECDC4; /* teal */
+      --dark:#1B1B2F;
+      --card:#ffffff;
+      --glass: rgba(255,255,255,0.7);
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; margin:0; background:linear-gradient(120deg,var(--bg) 0%, #F0FFF7 100%); color:var(--dark)}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;background:linear-gradient(90deg,var(--accent3),var(--accent1));color:white}
+    header h1{margin:0;font-size:18px}
+    nav{display:flex;gap:12px;align-items:center}
+    /* Dropdown style */
+    .dropdown{position:relative}
+    .dropdown select{padding:10px 12px;border-radius:12px;border:none;background:rgba(255,255,255,0.12);color:white;font-weight:600}
+
+    main{padding:24px;max-width:1100px;margin:18px auto;display:grid;grid-template-columns:360px 1fr;gap:18px}
+    /* Left column */
+    .card{background:var(--card);border-radius:16px;box-shadow:0 6px 18px rgba(34,34,60,0.06);padding:16px}
+    .profile{display:flex;gap:12px;align-items:center}
+    .profile img{width:64px;height:64px;border-radius:12px;object-fit:cover}
+    .muted{color:#666;font-size:13px}
+    /* Icon grid (cliccabili) */
+    .icons{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+    .icon-btn{display:flex;flex-direction:column;align-items:center;padding:10px;border-radius:12px;border:2px solid rgba(0,0,0,0.04);cursor:pointer;transition:transform .14s ease, box-shadow .14s ease;background:var(--glass)}
+    .icon-btn:hover{transform:translateY(-6px);box-shadow:0 8px 24px rgba(33,33,33,0.08)}
+    .icon-btn img{width:100%;height:96px;object-fit:cover;border-radius:8px}
+    .icon-btn small{margin-top:8px;font-weight:700}
+
+    /* Right column */
+    .section{margin-bottom:16px}
+    h2{font-size:18px;margin:0 0 8px 0}
+    .controls{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{padding:10px 16px;border-radius:12px;border:none;font-weight:700;cursor:pointer}
+    .btn-gradient{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:var(--dark)}
+    .btn-outline{background:transparent;border:2px solid var(--accent3);color:var(--accent3)}
+
+    /* Itinerary list */
+    .itinerary{display:flex;flex-direction:column;gap:10px}
+    .stop{padding:12px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.9),rgba(250,250,255,0.9));display:flex;gap:12px;align-items:center}
+    .stop img{width:64px;height:64px;border-radius:8px;object-fit:cover}
+    .stop .meta{flex:1}
+
+    footer{text-align:center;padding:14px;color:#666}
+
+    /* Responsive */
+    @media (max-width:900px){main{grid-template-columns:1fr;padding:12px} .icons{grid-template-columns:repeat(3,1fr)} }
+
+    /* Small helpers */
+    .audio-player{display:flex;align-items:center;gap:8px}
+    .hidden{display:none}
+
+    /* subtle animation on page load */
+    .fade-in{opacity:0;transform:translateY(6px);animation:fadeIn .6s forwards}
+    @keyframes fadeIn{to{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Accoglienza: Dragon Boat - Darsena (Milano)</h1>
+    <nav>
+      <div class="dropdown">
+        <select id="classSelect" aria-label="Seleziona classe">
+          <option>Classe 1ª A</option>
+          <option>Classe 1ª B</option>
+        </select>
+      </div>
+      <button class="btn btn-outline" id="openMap">Apri mappa</button>
+    </nav>
+  </header>
+
+  <main>
+    <aside class="card fade-in">
+      <div class="profile">
+        <img src="assets/images/placeholder_profile.png" alt="Darsena, Milano - immagine">
+        <div>
+          <div style="font-weight:800">Uscita Dragon Boat</div>
+          <div class="muted">Darsena → Naviglio Grande → Conca del Naviglio → Sant'Eustorgio</div>
+        </div>
+      </div>
+
+      <section style="margin-top:12px">
+        <h2>Sezioni audio</h2>
+        <p class="muted">Clicca le icone (immagini) per ascoltare i file audio forniti.</p>
+        <div class="icons" id="audioIcons">
+          <!-- 4 icone cliccabili: sostituire src con le vostre immagini -->
+          <div class="icon-btn" data-audio="assets/audio/sicurezza.mp3" tabindex="0">
+            <img src="assets/images/icon_sicurezza.png" alt="Briefing sicurezza">
+            <small>Briefing Sicurezza</small>
+          </div>
+
+          <div class="icon-btn" data-audio="assets/audio/tecnica_remata.mp3" tabindex="0">
+            <img src="assets/images/icon_remata.png" alt="Tecniche di remata">
+            <small>Tecniche di Remata</small>
+          </div>
+
+          <div class="icon-btn" data-audio="assets/audio/tipologie_barca.mp3" tabindex="0">
+            <img src="assets/images/icon_barche.png" alt="Tipologie di barca">
+            <small>Tipologie Barche</small>
+          </div>
+
+          <div class="icon-btn" data-audio="assets/audio/artistico_educativo.mp3" tabindex="0">
+            <img src="assets/images/icon_arte.png" alt="Aspetti artistici ed educativi">
+            <small>Artistico / Educativo</small>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+          <button class="btn btn-gradient" id="playAll">Ascolta tutto</button>
+          <button class="btn btn-outline" id="stopAll">Ferma</button>
+        </div>
+      </section>
+
+      <section style="margin-top:14px">
+        <h2>Carica i tuoi file</h2>
+        <p class="muted">Puoi trascinare o selezionare file immagine (PNG/JPG) e audio (MP3). I file saranno assegnati automaticamente se i nomi corrispondono.</p>
+        <input type="file" id="filesInput" accept="audio/*,image/*" multiple />
+      </section>
+
+      <section style="margin-top:14px">
+        <h2>Note per gli insegnanti</h2>
+        <p class="muted">Controllare durata audio, volumi e fornire cuffie per gli studenti. Gestire le comitive a gruppi per la prova in barca.</p>
+      </section>
+    </aside>
+
+    <section class="card fade-in">
+      <div class="section">
+        <h2>Programma giornata</h2>
+        <div class="controls" style="margin-bottom:12px">
+          <button class="btn btn-gradient">Briefing sicurezza</button>
+          <button class="btn btn-gradient">Remata & Tecnica</button>
+          <button class="btn btn-gradient">Dragon Boat Tour</button>
+          <button class="btn btn-outline" id="walkingTourBtn">Tour a piedi</button>
+        </div>
+        <p class="muted">Orario indicativo: ritrovo ore 9:00 alla Darsena — briefing 9:15 — imbarco 10:00 — giro 10:15-11:15 — pranzo e walking tour 11:30-13:30.</p>
+      </div>
+
+      <div class="section">
+        <h2>Itinerario Walking Tour</h2>
+        <div class="itinerary" id="itinerary">
+          <div class="stop">
+            <img src="assets/images/darsena_thumb.jpg" alt="Darsena">
+            <div class="meta">
+              <strong>Darsena</strong>
+              <div class="muted">Partenza, introduzione storica sul Naviglio Grande.</div>
+            </div>
+          </div>
+
+          <div class="stop">
+            <img src="assets/images/conca_thumb.jpg" alt="Conca del Naviglio">
+            <div class="meta">
+              <strong>Conca del Naviglio</strong>
+              <div class="muted">Funzionamento della conca e importanza per il commercio.</div>
+            </div>
+          </div>
+
+          <div class="stop">
+            <img src="assets/images/santeustorgio_thumb.jpg" alt="Basilica di Sant'Eustorgio">
+            <div class="meta">
+              <strong>Sant'Eustorgio</strong>
+              <div class="muted">Arte e architettura — tappa educativa.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Risorse</h2>
+        <ul class="muted">
+          <li>Check-list equipaggiamento studenti (cuffie, acqua, scarpe chiuse)</li>
+          <li>Contatti guide e associazioni Dragon Boat locali</li>
+          <li>Info sicurezza e numeri utili</li>
+        </ul>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="fade-in">Made for scuola — personalizza immagini e file audio nella cartella <code>assets/</code></footer>
+
+  <!-- Audio element (reused) -->
+  <audio id="player" class="hidden" controls></audio>
+
+  <script>
+    // ---- JS: comportamento delle icone audio ----
+    const icons = document.querySelectorAll('.icon-btn');
+    const player = document.getElementById('player');
+
+    icons.forEach(btn => {
+      btn.addEventListener('click', () => playAudioFromBtn(btn));
+      btn.addEventListener('keydown', (e)=>{ if(e.key === 'Enter' || e.key === ' ') playAudioFromBtn(btn); });
+    });
+
+    function playAudioFromBtn(btn){
+      const src = btn.dataset.audio;
+      if(!src){ alert('Audio non trovato: sostituire il percorso in data-audio.'); return; }
+      player.src = src;
+      player.play().catch(err=>console.warn('Errore riproduzione',err));
+      // highlight visivo
+      icons.forEach(i=>i.style.borderColor='rgba(0,0,0,0.04)');
+      btn.style.borderColor='var(--accent3)';
+    }
+
+    document.getElementById('stopAll').addEventListener('click', ()=>{ player.pause(); player.currentTime=0; });
+    document.getElementById('playAll').addEventListener('click', async ()=>{
+      // play sequenzialmente
+      for(const btn of icons){
+        const src = btn.dataset.audio;
+        if(src){
+          player.src = src;
+          try{
+            await player.play();
+            // wait until ended
+            await new Promise(r => player.onended = r);
+          }catch(e){ console.warn('Riproduzione interrotta', e); break; }
+        }
+      }
+    });
+
+    // File loader: associa file selezionati alle icone se il nome corrisponde
+    const filesInput = document.getElementById('filesInput');
+    filesInput.addEventListener('change', (ev)=>{
+      const files = Array.from(ev.target.files);
+      files.forEach(f => {
+        const lname = f.name.toLowerCase();
+        // match su parole chiave
+        if(lname.includes('sicurezza') || lname.includes('safety')) assignAudio('sicurezza', f);
+        else if(lname.includes('remata') || lname.includes('rem') ) assignAudio('tecnica_remata', f);
+        else if(lname.includes('barca') || lname.includes('barche') || lname.includes('tipo')) assignAudio('tipologie_barca', f);
+        else if(lname.includes('arte') || lname.includes('artist') || lname.includes('educ')) assignAudio('artistico_educativo', f);
+        else if(f.type.startsWith('image')){
+          // se è immagine, sostituisci la prima icona vuota o una corrispondente
+          const targetImg = document.querySelector('.icon-btn img[alt="Briefing sicurezza"]') || document.querySelector('.icon-btn img');
+          if(targetImg){ targetImg.src = URL.createObjectURL(f); }
+        }
+      });
+
+      function assignAudio(key, file){
+        // trova icona corrispondente per key
+        let selector = '';
+        if(key==='sicurezza') selector = '[data-audio*="sicurezza"]';
+        if(key==='tecnica_remata') selector = '[data-audio*="remata"]';
+        if(key==='tipologie_barca') selector = '[data-audio*="tipologie_barca"]';
+        if(key==='artistico_educativo') selector = '[data-audio*="artistico_educativo"]';
+        const el = document.querySelector(selector);
+        if(el){ el.dataset.audio = URL.createObjectURL(file); el.classList.add('has-file'); }
+      }
+    });
+
+    // Pulsante mappa: apre Google Maps nel punto della Darsena (apre nuova scheda)
+    document.getElementById('openMap').addEventListener('click', ()=>{
+      window.open('https://www.google.com/maps/place/Darsena,+Milano', '_blank');
+    });
+
+    // Pulsante walking tour: scroll to itinerary
+    document.getElementById('walkingTourBtn').addEventListener('click', ()=>{
+      document.getElementById('itinerary').scrollIntoView({behavior:'smooth'});
+    });
+
+    // Suggerimenti per integrazione: se preferisci usare file esterni nella cartella assets/ sostituisci i percorsi data-audio e src delle immagini.
+  </script>
+</body>
+</html>
